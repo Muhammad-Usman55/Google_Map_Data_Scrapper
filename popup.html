@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maps Lead Scraper</title>
+  <style>
+    /* Compact control panel — no frameworks. */
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #6b7280;
+      --border: #d7dbe0;
+      --accent: #1a73e8;
+      --accent-dark: #114ea8;
+      --danger: #d93025;
+      --ok: #188038;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 330px;
+      font: 13px/1.45 system-ui, "Segoe UI", Roboto, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      padding: 14px;
+    }
+
+    .header { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+    .header img { width: 24px; height: 24px; border-radius: 6px; }
+    h1 { font-size: 15px; font-weight: 600; }
+    .sub { color: var(--muted); font-size: 11.5px; margin-bottom: 12px; }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px 4px;
+      margin-bottom: 10px;
+    }
+    legend { font-size: 11px; color: var(--muted); padding: 0 4px; }
+
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    label { flex: 1; }
+    input[type="number"], select {
+      width: 90px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font: inherit;
+      background: #fff;
+    }
+    input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); }
+
+    .buttons { display: flex; gap: 8px; margin-bottom: 12px; }
+    button {
+      flex: 1;
+      padding: 8px 0;
+      border: none;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter .12s;
+    }
+    button:hover:not(:disabled) { filter: brightness(0.93); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    #startBtn { background: var(--accent); color: #fff; }
+    #stopBtn  { background: var(--danger); color: #fff; }
+
+    .progress {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    #count { font-size: 22px; font-weight: 700; color: var(--accent); }
+    #phase { color: var(--muted); font-size: 11.5px; }
+    #phase.running { color: var(--ok); }
+    #phase.error { color: var(--danger); }
+
+    .exports { display: flex; gap: 6px; margin-bottom: 8px; }
+    .exports button, .tools button {
+      background: #f1f3f4;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      font-size: 12px;
+    }
+    .tools { display: flex; gap: 6px; }
+    #clearBtn { flex: 0 0 auto; padding: 8px 10px; }
+
+    #msg {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--danger);
+      min-height: 15px;
+      word-break: break-word;
+    }
+    #msg.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="" />
+    <h1>Google Maps Lead Scraper</h1>
+  </div>
+  <div class="sub">Open a Maps search results page, then press Start.</div>
+
+  <fieldset>
+    <legend>Scrape</legend>
+    <div class="row">
+      <label for="maxResults">Max results</label>
+      <input type="number" id="maxResults" min="1" max="1000" value="100" />
+    </div>
+    <div class="row">
+      <label for="speed">Speed</label>
+      <select id="speed">
+        <option value="safe">Safe (slow)</option>
+        <option value="normal" selected>Normal</option>
+        <option value="fast">Fast (risky)</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="detailScrape">Scrape details (phone, website, address)</label>
+      <input type="checkbox" id="detailScrape" checked />
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Export filters</legend>
+    <div class="row">
+      <label for="minRating">Minimum rating (0 = off)</label>
+      <input type="number" id="minRating" min="0" max="5" step="0.1" value="0" />
+    </div>
+    <div class="row">
+      <label for="requirePhone">Only listings with a phone</label>
+      <input type="checkbox" id="requirePhone" />
+    </div>
+    <div class="row">
+      <label for="requireWebsite">Only listings with a website</label>
+      <input type="checkbox" id="requireWebsite" />
+    </div>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="startBtn">▶ Start</button>
+    <button id="stopBtn" disabled>■ Stop</button>
+  </div>
+
+  <div class="progress">
+    <div><span id="count">0</span> <span style="font-size:12px">results</span></div>
+    <div id="phase">idle</div>
+  </div>
+
+  <div class="exports">
+    <button id="xlsxBtn" title="Excel workbook">⬇ Excel</button>
+    <button id="csvBtn">⬇ CSV</button>
+    <button id="jsonBtn">⬇ JSON</button>
+  </div>
+
+  <div class="tools">
+    <button id="viewBtn">📋 View results</button>
+    <button id="clearBtn" title="Clear stored results">🗑</button>
+  </div>
+
+  <div id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

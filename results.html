@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scraped Results — Maps Lead Scraper</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --fg: #1f2328;
+      --muted: #6b7280;
+      --border: #d7dbe0;
+      --accent: #1a73e8;
+      --accent-dark: #114ea8;
+      --ok: #188038;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font: 13px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .topbar img { width: 32px; height: 32px; border-radius: 8px; }
+    h1 { font-size: 18px; font-weight: 600; margin-right: auto; }
+
+    input[type="search"], input[type="number"] {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: var(--card);
+    }
+    input[type="search"] { width: 240px; }
+    input[type="number"] { width: 70px; }
+    label.chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      user-select: none;
+    }
+    input[type="checkbox"] { accent-color: var(--accent); }
+
+    .stats { color: var(--muted); margin-bottom: 10px; }
+    .stats b { color: var(--fg); }
+
+    .tableWrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: auto;
+      max-height: calc(100vh - 170px);
+    }
+    table { border-collapse: collapse; width: 100%; min-width: 1100px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    thead th:hover { color: var(--accent); }
+    thead th .arrow { font-size: 10px; color: var(--accent); }
+    tbody td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #edf0f3;
+      vertical-align: top;
+      max-width: 320px;
+      overflow-wrap: break-word;
+    }
+    tbody tr:hover { background: #f2f7ff; }
+    td a { color: var(--accent); text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .rating { color: var(--ok); font-weight: 600; }
+    .empty {
+      padding: 48px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <img src="icons/icon48.png" alt="" />
+    <h1>Scraped Results</h1>
+    <input type="search" id="search" placeholder="Search name, address, category, phone…" />
+    <label class="chk">Min rating <input type="number" id="minRating" min="0" max="5" step="0.1" value="0" /></label>
+    <label class="chk"><input type="checkbox" id="requirePhone" /> Has phone</label>
+    <label class="chk"><input type="checkbox" id="requireWebsite" /> Has website</label>
+  </div>
+
+  <div class="stats">Showing <b id="shown">0</b> of <b id="total">0</b> listings</div>
+
+  <div class="tableWrap">
+    <table>
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No results — run a scrape first, or loosen the filters.</div>
+  </div>
+
+  <script src="results.js"></script>
+</body>
+</html>
