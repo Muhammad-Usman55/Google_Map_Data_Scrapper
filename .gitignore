@@ -1,0 +1,10 @@
+# Local configuration and generated files
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.log
+.DS_Store
+# Private exported data
+exports/
